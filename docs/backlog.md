@@ -1,6 +1,6 @@
 # Backlog
 
-Next ID: B12
+Next ID: B13
 
 Everything not done yet. One line per item, with a `B<n>` ID that is never
 renumbered or reused, and a pointer (file plus function or component name, not
@@ -10,8 +10,6 @@ completes it, and bump `Next ID:` when adding one.
 ## Bugs
 
 ## Tech debt
-
-- B1 Replace the 1–10 hardness and toughness stand-ins in `docs/prototype-content.md` (Materials) with measured values and their sources, then check that the tool speed and durability formulas give real-world rankings (`docs/game-design.md`, Base and derived properties). (M1.3)
 
 ## Ideas
 
@@ -25,3 +23,4 @@ completes it, and bump `Next ID:` when adding one.
 - B9 Uses for the prototype's dead-end byproducts: sherds crushed into grog for better clay, ash into lye or glaze, slag, flint flakes, stone grit. (M2)
 - B10 Ratio planning views: what feeds what, and where the bottleneck is. (M2)
 - B11 Mobile layout. (M2)
+- B12 Cold-hammering cast copper and bronze edges: work-hardened edges (about 130 and 230 HV against 50 and 97 as cast) cut about 2.7× and 2.4× faster and last about 7× and 6× longer (`docs/material-stats.md`, Head). (M2)

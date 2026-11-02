@@ -80,7 +80,7 @@ Every producer (the player, each worker, each machine) runs one task at a time, 
 
 A real plank is never just "a plank": it is an oak plank or a pine plank, and it weighs, burns and breaks like oak or pine. The game works the same way: shapes are defined once, materials are defined once, and the combinations exist by themselves.
 
-- **Material**: a substance with base properties: pine, oak, granite, clay, copper, bronze, iron…
+- **Material**: a substance with base properties: pine, oak, dolerite, clay, copper, bronze, iron…
 - **Item type**: a shape or an assembly with one or more slots, each accepting a category of materials. A plank has one slot (any wood); an axe head has one slot (stone or metal); an axe has three (head, handle, binding).
 - **Item**: an item type with its slots filled: "oak plank", "bronze axe head".
 - **Items are materials too**: an item can fill a slot of another item type. A bronze axe head fills the head slot of a bronze axe.
@@ -99,8 +99,8 @@ Each material has a small set of hand-entered base properties. Every stat an ite
 | Energy per kg when burned | Fuel value |
 | Burn temperature | Whether a fuel gets a workstation hot enough (wood can't melt copper, charcoal can) |
 | Food energy | How many kcal a food gives per kg |
-| Hardness | Tool speed (with toughness); what a tool can cut or mine |
-| Toughness | How fast tools and parts wear; how thin an edge can be without shattering |
+| Hardness | Tool speed and wear (with toughness); how long a material takes to cut or mine |
+| Toughness | How fast tools and parts wear; how thin an edge can be without shattering. Measured the way each category fails: crack resistance for stone and metal, shock resistance for wood, pulling strength for fibre |
 | Melting point | Which furnace can smelt or cast it |
 | Heat conduction | Wall insulation, cookware |
 | Electrical conduction | Wires and electric machines |
@@ -109,13 +109,13 @@ The set grows when a new mechanic needs a property that can't be derived from ex
 
 - **Real values first.** Base properties hold real measured values in real units, taken from sources. Players see familiar units as they are (kg, °C, MJ) and unfamiliar ones (hardness, toughness) as a relative rating.
 - **Formulas must reproduce reality.** A derived stat's formula is kept only if, fed with real values, it gives real-world rankings: steel cuts better than bronze, bronze better than wood. If no reasonable formula does, that use gets its own property, set by hand from real-world knowledge.
-- **Trade-offs and clear upgrades both exist**, and both come out of the real values rather than hand-tuning: flint is sharp but fragile while granite is blunter but sturdier, and bronze is simply better than copper.
+- **Trade-offs and clear upgrades both exist**, and both come out of the real values rather than hand-tuning: a knapped flint head is quick to make but wears out fast while a ground stone head lasts longer but takes much longer to make, and bronze is simply better than copper.
 
 Derived examples:
 
 - A plank of 2 m × 20 cm × 2.5 cm is 0.01 m³: about 5 kg in pine (~500 kg/m³), about 7 kg in oak (~700 kg/m³).
 - Burning an item releases its mass × its material's energy per kg: about 15 MJ/kg for dry wood, about 30 MJ/kg for charcoal.
-- An axe's speed comes from its head's hardness and toughness together: a hard edge cuts, but only a tough material can be made into a thin edge without shattering. Its durability comes from the toughness of its head, handle and binding.
+- An axe's speed comes from its head's hardness and toughness together: a hard edge cuts, but only a tough material can be made into a thin edge without shattering. A stone edge fails by cracking and a metal edge by denting, whichever comes first, so flint, 23× harder than copper, still loses to it. Its durability comes from the toughness of its head, handle and binding. The formulas are in [material-stats.md](material-stats.md).
 - A wall insulates better the thicker it is and the worse its material conducts heat.
 - A furnace smelts an ore only if it reaches that metal's melting point.
 - A battery's capacity comes from its pair of electrode materials (its chemistry), so a battery has two material slots.

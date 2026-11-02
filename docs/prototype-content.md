@@ -8,38 +8,43 @@ The prototype ends when the water-powered sawmill runs. On the way the player go
 
 ## Materials
 
-Mass, energy and temperature are real values. The hardness and toughness columns are rough 1–10 stand-ins until backlog item B1 replaces them with measured values (see Base and derived properties in game-design.md).
+All values are real, most measured directly. Their sources, the exceptions (derived, calculated or not yet confirmed from a primary source), and the tool formulas built on them are in [material-stats.md](material-stats.md).
 
-| Material | Density (kg/m³) | Burn energy (MJ/kg) | Burn temp. (°C) | Food (kcal/kg) | Hardness | Toughness | Melts at (°C) |
+- Hardness is the mean pressure under an indenter, in MPa: Vickers hardness for stone and metal, Janka hardness over its 1 cm² ball area for wood.
+- Toughness is measured the way each category fails, since an item slot only ever holds one category: fracture toughness in MPa·√m for stone, ceramic and metal; work to maximum load in bending, in kJ/m³, for wood; tensile strength, in MPa, for fibre and bark.
+- "?" marks a value that applies but has no measured source yet.
+
+| Material | Density (kg/m³) | Burn energy (MJ/kg) | Burn temp. (°C) | Food (kcal/kg) | Hardness (MPa) | Toughness | Melts at (°C) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Deadwood | 450 | 15 | 900 | – | 2 | 1 | – |
-| Pine | 500 | 15 | 900 | – | 2 | 3 | – |
-| Oak | 700 | 15 | 900 | – | 5 | 6 | – |
-| Ash wood | 670 | 15 | 900 | – | 5 | 9 | – |
-| Bark | 450 | 14 | 850 | – | 1 | 2 | – |
-| Plant fibre | 1,500 | 15 | 850 | – | 1 | 6 | – |
-| Charcoal | 400 | 30 | 1,250 | – | 1 | 1 | – |
-| Flint | 2,600 | – | – | – | 9 | 1 | – |
-| Granite | 2,700 | – | – | – | 6 | 4 | – |
+| Deadwood | 450 | 15 | 900 | – | 23 | 17 kJ/m³ | – |
+| Pine | 500 | 15 | 900 | – | 25 | 68 kJ/m³ | – |
+| Oak | 700 | 15 | 900 | – | 60 | 102 kJ/m³ | – |
+| Ash wood | 670 | 15 | 900 | – | 59 | 115 kJ/m³ | – |
+| Bark | 450 | 14 | 850 | – | – | 80 MPa | – |
+| Plant fibre | 1,500 | 15 | 850 | – | – | 700 MPa | – |
+| Charcoal | 400 | 30 | 1,250 | – | 3 | – | – |
+| Flint | 2,600 | – | – | – | 11,200 | 1.85 MPa·√m | – |
+| Dolerite | 2,890 | – | – | – | ? | 3.0 MPa·√m | – |
 | Clay | 1,900 | – | – | – | – | – | – |
-| Fired clay | 1,900 | – | – | – | 5 | 1 | – |
-| Copper ore | 3,500 | – | – | – | 4 | 2 | – |
-| Tin ore | 6,500 | – | – | – | 6 | 2 | – |
-| Copper | 8,960 | – | – | – | 3 | 8 | 1,085 |
-| Tin | 7,290 | – | – | – | 1 | 4 | 232 |
-| Bronze | 8,800 | – | – | – | 5 | 8 | 950 |
+| Fired clay | 1,900 | – | – | – | ? | ? | – |
+| Copper ore | 3,500 | – | – | – | ? | – | – |
+| Tin ore | 6,500 | – | – | – | 13,200 | – | – |
+| Copper | 8,960 | – | – | – | 490 | ≥ 88 MPa·√m | 1,085 |
+| Tin | 7,290 | – | – | – | 50 | – | 232 |
+| Bronze | 8,800 | – | – | – | 950 | ? | 950 |
 | Wild food | 900 | – | – | 1,000 | – | – | – |
 | Fish | 1,050 | – | – | 1,200 | – | – | – |
 | Slag | 3,000 | – | – | – | – | – | – |
 | Ash | 2,300 | – | – | – | – | – | – |
 
-- All wood counts as seasoned (dry); drying is not in the prototype.
+- All wood counts as seasoned (dry); drying is not in the prototype. Deadwood is lightly decayed pine: decay costs wood little hardness but most of its toughness.
+- Copper and bronze values are as cast, since parts come out of a mold.
 - Ash wood is the toughest wood, which is why it makes the best handles. "Ash" alone is the residue fires leave.
-- Fieldstone is granite.
-- Flint is the hardest material but shatters easily; bronze is softer than flint but far tougher.
+- Fieldstone is dolerite (diabase), a fine-grained tough rock Neolithic people ground into axes; granite would make a useless head (see material-stats.md).
+- Flint is the hardest tool material but shatters easily; bronze is far softer than flint, but its edge dents instead of shattering.
 - Charcoal is the only fuel hot enough to melt copper and bronze, so copper smelting depends on making charcoal.
 - Byproducts with a use: offcuts, sawdust and bark are fuel, and bark also makes cordage.
-- Byproducts with no use yet: flint flakes (flint), stone grit (granite), sherds (fired clay), slag and ash. They pile up as hints of later research, and can be dumped.
+- Byproducts with no use yet: flint flakes (flint), stone grit (dolerite), sherds (fired clay), slag and ash. They pile up as hints of later research, and can be dumped.
 
 ## Items
 
@@ -54,10 +59,10 @@ Bulk items are held by mass; pieces are counted, each with a mass.
 | Copper ore, tin ore, copper, tin, bronze | bulk | their own material |
 | Wild food, fish | bulk | their own material |
 | Fired bricks | bulk | fired clay |
-| Flint flakes, stone grit, sherds | bulk | flint, granite, fired clay |
+| Flint flakes, stone grit, sherds | bulk | flint, dolerite, fired clay |
 | Slag, ash | bulk | their own material |
 | Cordage | bulk | plant fibre, bark |
-| Axe head, pick head | piece, 0.5 kg (flint) or 1 kg | flint, granite, copper, bronze |
+| Axe head, pick head | piece, 0.5 kg (flint) or 1 kg | flint, dolerite, copper, bronze |
 | Saw blade | piece, 0.5 kg | copper, bronze |
 | Handle | piece, 1 kg | deadwood, pine, oak, ash wood |
 | Axe, pick | piece | head + handle + binding (0.2 kg cordage) |
@@ -95,7 +100,7 @@ Burning rule: fuel leaves ash (about 1% of its mass for wood, 3% for charcoal) a
 | --- | --- | --- | --- | --- | --- |
 | Twist cordage | – | 1 kg plant fibre or bark | 1 kg cordage | 3 s | start |
 | Knap head (axe or pick) | – | 2 kg flint | 0.5 kg head, 1.5 kg flint flakes | 8 s | start (axe), Stoneworking (pick) |
-| Grind head (axe or pick) | – | 3 kg fieldstone | 1 kg granite head, 2 kg stone grit | 20 s | Stoneworking |
+| Grind head (axe or pick) | – | 3 kg fieldstone | 1 kg dolerite head, 2 kg stone grit | 20 s | Stoneworking |
 | Carve handle | – | 2 kg sticks or poles | 1 kg handle, 1 kg offcuts | 6 s | start |
 | Assemble axe or pick | – | head, handle, 0.2 kg cordage | the tool | 3 s | start (axe), Stoneworking (pick) |
 | Assemble saw | – | blade, handle | saw | 3 s | Sawing |
@@ -141,14 +146,16 @@ The sawmill needs no fuel or worker; its running cost is saw wear, so it keeps p
 
 ## Tools
 
-- Speed comes from the head's hardness and toughness together: a hard edge cuts, but only a tough material can be made into a thin edge without shattering. The formula must give real-world rankings when fed real values (see game-design.md).
-- Durability comes from the toughness of every part, the head counting most.
-- Expected rankings, to check against the real values:
-  - Flint heads are sharp but break fast; granite heads are blunter but last longer.
-  - Metal heads last far longer than stone; bronze is better than copper in every way.
+- Speed and head life come from the head's edge strength: the stress at which its edge cracks (stone) or dents (metal), whichever comes first. Speed grows with edge strength, head life with its square.
+- Handle life grows with the handle's toughness and binding life with the binding's; the tool wears out as their wear adds up, the head counting most.
+- The worked material slows a task by the cube root of its hardness ratio to the softest material the task accepts.
+- Formulas, constants and sources are in [material-stats.md](material-stats.md).
+- Rankings the formulas give, which any change must keep:
+  - A knapped flint head is quick to make; a ground dolerite head takes longer to make but cuts about 1.6× faster and lasts about 2.6× longer.
+  - A cast copper head is about level with dolerite, but comes back as metal to recast; bronze cuts about 3× faster than flint and lasts about 9× longer, and beats copper in every way.
   - Handles: ash wood, then oak, then pine, then deadwood.
   - Bindings: plant fibre cordage beats bark cordage.
-- The worked material matters too: felling oak takes longer than pine.
+  - Felling oak takes about 1.3× as long as pine.
 - A tool wears a little each cycle, and so do fishing nets and crucibles. Worn-out items break into byproducts: metal parts come back as metal to recast, handles as offcuts, stone heads as flakes or grit, crucibles as sherds; bindings and nets wear away.
 
 ## Food and workers
