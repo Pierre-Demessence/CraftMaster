@@ -181,6 +181,8 @@ Catching up a background tab runs production at the current rates until somethin
 
 ## Scope
 
+Milestones, their order and what defines each as done are in [roadmap.md](roadmap.md).
+
 - **Long-term goal**: the whole history of technology, from bare hands to modern times or space.
 - **First full version**: one era, from bare hands to steam and early electricity.
 - **Prototype**: a thin slice that proves the loop is fun: bare hands, stone and wood tools, first workers, copper and bronze smelting, and one first machine (a water-powered sawmill). About 55 item variants plus the tool combinations the player makes, a small research tree, both workers and machines. Its content is listed in [prototype-content.md](prototype-content.md).
